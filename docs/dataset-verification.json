@@ -1,0 +1,101 @@
+[
+  {
+    "id": "120fcb42-f353-4225-bcdf-a5c319956548",
+    "name": "UCI Online Retail \u00b7 Original workbook",
+    "source": "User upload",
+    "synthetic": false,
+    "checksum": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+    "quality": {
+      "original_records": 541909,
+      "cleaned_records": 526050,
+      "duplicate_records": 5270,
+      "missing_values": 136534,
+      "rejected_records": 2,
+      "cancelled_records": 9288,
+      "return_records": 1336,
+      "invalid_dates": 0,
+      "unique_transactions": 20726,
+      "unique_products": 3941,
+      "missing_by_column": {
+        "InvoiceNo": 0,
+        "StockCode": 0,
+        "Description": 1454,
+        "Quantity": 0,
+        "InvoiceDate": 0,
+        "UnitPrice": 0,
+        "CustomerID": 135080,
+        "Country": 0
+      },
+      "empty_basket_ids": [],
+      "duration_seconds": 66.489,
+      "has_timestamps": true
+    }
+  },
+  {
+    "id": "81c22ebc-bf21-41d5-857a-fc0f683e6497",
+    "name": "WEKA supermarket",
+    "source": "WEKA official supermarket.arff",
+    "synthetic": false,
+    "checksum": "c45f18f90f27f9b2306671f4f0ec28341edcff78136b32b202cdc7b46ce1f9f8",
+    "quality": {
+      "original_records": 85762,
+      "cleaned_records": 85762,
+      "duplicate_records": 0,
+      "missing_values": 0,
+      "rejected_records": 0,
+      "cancelled_records": 0,
+      "return_records": 0,
+      "invalid_dates": 0,
+      "unique_transactions": 4627,
+      "unique_products": 122,
+      "missing_by_column": {
+        "transaction_id": 0,
+        "product_id": 0,
+        "product_name": 0
+      },
+      "empty_basket_ids": [],
+      "duration_seconds": 4.972,
+      "has_timestamps": false
+    }
+  },
+  {
+    "id": "4c802f9b-a3c7-4a4c-8249-6d95a25dfc1d",
+    "name": "Retail universe \u00b7 Synthetic",
+    "source": "Deterministic synthetic generator",
+    "synthetic": true,
+    "checksum": "58a7f7984eed59e6ffe6d672c1d012124e2fec974bc0354036a07166e840472e",
+    "quality": {
+      "original_records": 58577,
+      "cleaned_records": 58577,
+      "duplicate_records": 0,
+      "missing_values": 0,
+      "rejected_records": 0,
+      "cancelled_records": 0,
+      "return_records": 0,
+      "invalid_dates": 0,
+      "unique_transactions": 10000,
+      "unique_products": 100,
+      "missing_by_column": {
+        "transaction_id": 0,
+        "transaction_date": 0,
+        "customer_id": 0,
+        "store_id": 0,
+        "product_id": 0,
+        "product_name": 0,
+        "category": 0,
+        "quantity": 0,
+        "unit_price": 0,
+        "discount": 0,
+        "customer_name": 0,
+        "age_group": 0,
+        "location": 0,
+        "store_name": 0,
+        "city": 0,
+        "region": 0
+      },
+      "empty_basket_ids": [],
+      "duration_seconds": 4.581,
+      "has_timestamps": true
+    }
+  }
+]

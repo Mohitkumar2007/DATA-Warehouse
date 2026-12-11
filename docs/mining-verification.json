@@ -1,0 +1,1532 @@
+{
+  "environment": {
+    "python": "3.13.15",
+    "os": "Windows",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+  },
+  "datasets": [
+    {
+      "id": "120fcb42-f353-4225-bcdf-a5c319956548",
+      "name": "UCI Online Retail \u00b7 Original workbook",
+      "source": "User upload",
+      "synthetic": false,
+      "seed": null,
+      "checksum": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+      "quality": {
+        "original_records": 541909,
+        "cleaned_records": 526050,
+        "duplicate_records": 5270,
+        "missing_values": 136534,
+        "rejected_records": 2,
+        "cancelled_records": 9288,
+        "return_records": 1336,
+        "invalid_dates": 0,
+        "unique_transactions": 20726,
+        "unique_products": 3941,
+        "missing_by_column": {
+          "InvoiceNo": 0,
+          "StockCode": 0,
+          "Description": 1454,
+          "Quantity": 0,
+          "InvoiceDate": 0,
+          "UnitPrice": 0,
+          "CustomerID": 135080,
+          "Country": 0
+        },
+        "empty_basket_ids": [],
+        "duration_seconds": 113.05,
+        "has_timestamps": true
+      },
+      "runs": [
+        {
+          "id": "19c04ef1-0185-4bbd-9212-65a91f6cd5a7",
+          "algorithm": "apriori",
+          "status": "completed",
+          "weka_version": "3.8.6",
+          "runtime_ms": 522.8819,
+          "parameters": {
+            "min_support": 0.01,
+            "min_confidence": 0.5,
+            "min_lift": 1.0,
+            "max_rules": 100,
+            "max_antecedent": 3,
+            "max_consequent": 2,
+            "delta": 0.05,
+            "ranking_metric": "lift",
+            "max_products": 50
+          },
+          "statistics": {
+            "transaction_count": 20726,
+            "item_count": 50,
+            "process_runtime_ms": 881.6817000006267,
+            "candidate_rule_count": 236,
+            "passing_rule_count": 230,
+            "excluded_products": 3891,
+            "native_options": [
+              "-I",
+              "-N",
+              "2000",
+              "-T",
+              "0",
+              "-C",
+              "0.5",
+              "-D",
+              "0.05",
+              "-U",
+              "1.0",
+              "-M",
+              "0.01",
+              "-S",
+              "-1.0",
+              "-c",
+              "-1"
+            ],
+            "candidate_limit": 2000,
+            "rule_count": 100,
+            "itemset_count": 458,
+            "metrics_validated": true
+          },
+          "started_at": "2026-12-11T23:57:41.960311+05:30",
+          "finished_at": "2026-12-11T23:57:44.970540+05:30",
+          "leading_rules": [
+            {
+              "id": "5e78b585-445e-40d0-8c1b-47c31b79de81",
+              "dataset_id": "120fcb42-f353-4225-bcdf-a5c319956548",
+              "run_id": "19c04ef1-0185-4bbd-9212-65a91f6cd5a7",
+              "algorithm": "apriori",
+              "antecedent": [
+                "22699",
+                "22960"
+              ],
+              "consequent": [
+                "22697"
+              ],
+              "support": 0.01008395252340056,
+              "confidence": 0.8326693227091634,
+              "lift": 17.002861460561697,
+              "leverage": 0.009490878672461386,
+              "conviction": 5.683522651557971,
+              "conviction_infinite": false,
+              "transaction_count": 209,
+              "antecedent_count": 251,
+              "consequent_count": 1015,
+              "total_transactions": 20726,
+              "weka_metrics": {
+                "Confidence": 0.8326693227091634,
+                "Lift": 17.002861460561697,
+                "Leverage": 0.009490878672461386,
+                "Conviction": 5.5513477061729
+              },
+              "antecedent_names": [
+                "ROSES REGENCY TEACUP AND SAUCER",
+                "JAM MAKING SET WITH JARS"
+              ],
+              "consequent_names": [
+                "GREEN REGENCY TEACUP AND SAUCER"
+              ]
+            },
+            {
+              "id": "8bdf9b84-4137-44e2-b88f-72225019fa13",
+              "dataset_id": "120fcb42-f353-4225-bcdf-a5c319956548",
+              "run_id": "19c04ef1-0185-4bbd-9212-65a91f6cd5a7",
+              "algorithm": "apriori",
+              "antecedent": [
+                "22386",
+                "22411"
+              ],
+              "consequent": [
+                "21931",
+                "85099B"
+              ],
+              "support": 0.01293061854675287,
+              "confidence": 0.5726495726495726,
+              "lift": 16.393280445766635,
+              "leverage": 0.012141843012195841,
+              "conviction": 2.2582591913538548,
+              "conviction_infinite": false,
+              "transaction_count": 268,
+              "antecedent_count": 468,
+              "consequent_count": 724,
+              "total_transactions": 20726,
+              "weka_metrics": {
+                "Confidence": 0.5726495726495726,
+                "Lift": 16.393280445766635,
+                "Leverage": 0.012141843012195841,
+                "Conviction": 2.2470240709988607
+              },
+              "antecedent_names": [
+                "JUMBO BAG PINK POLKADOT",
+                "JUMBO SHOPPER VINTAGE RED PAISLEY"
+              ],
+              "consequent_names": [
+                "JUMBO STORAGE BAG SUKI",
+                "JUMBO BAG RED RETROSPOT"
+              ]
+            },
+            {
+              "id": "553221e0-e93c-4ff8-af23-e6f8873b7a9b",
+              "dataset_id": "120fcb42-f353-4225-bcdf-a5c319956548",
+              "run_id": "19c04ef1-0185-4bbd-9212-65a91f6cd5a7",
+              "algorithm": "apriori",
+              "antecedent": [
+                "22423",
+                "22699"
+              ],
+              "consequent": [
+                "22697"
+              ],
+              "support": 0.019685419280131237,
+              "confidence": 0.7771428571428571,
+              "lift": 15.869027445460944,
+              "leverage": 0.01844492616561703,
+              "conviction": 4.267431963321185,
+              "conviction_infinite": false,
+              "transaction_count": 408,
+              "antecedent_count": 525,
+              "consequent_count": 1015,
+              "total_transactions": 20726,
+              "weka_metrics": {
+                "Confidence": 0.7771428571428571,
+                "Lift": 15.869027445460944,
+                "Leverage": 0.01844492616561703,
+                "Conviction": 4.23126728566592
+              },
+              "antecedent_names": [
+                "REGENCY CAKESTAND 3 TIER",
+                "ROSES REGENCY TEACUP AND SAUCER"
+              ],
+              "consequent_names": [
+                "GREEN REGENCY TEACUP AND SAUCER"
+              ]
+            },
+            {
+              "id": "9121ea96-df79-436c-9669-cf19f905b682",
+              "dataset_id": "120fcb42-f353-4225-bcdf-a5c319956548",
+              "run_id": "19c04ef1-0185-4bbd-9212-65a91f6cd5a7",
+              "algorithm": "apriori",
+              "antecedent": [
+                "21931",
+                "22386"
+              ],
+              "consequent": [
+                "22411",
+                "85099B"
+              ],
+              "support": 0.01293061854675287,
+              "confidence": 0.5203883495145631,
+              "lift": 15.861130782410052,
+              "leverage": 0.012115379159086205,
+              "conviction": 2.016612746766076,
+              "conviction_infinite": false,
+              "transaction_count": 268,
+              "antecedent_count": 515,
+              "consequent_count": 680,
+              "total_transactions": 20726,
+              "weka_metrics": {
+                "Confidence": 0.5203883495145631,
+                "Lift": 15.861130782410052,
+                "Leverage": 0.012115379159086205,
+                "Conviction": 2.008481243754922
+              },
+              "antecedent_names": [
+                "JUMBO STORAGE BAG SUKI",
+                "JUMBO BAG PINK POLKADOT"
+              ],
+              "consequent_names": [
+                "JUMBO SHOPPER VINTAGE RED PAISLEY",
+                "JUMBO BAG RED RETROSPOT"
+              ]
+            },
+            {
+              "id": "16234cd8-03aa-4330-9865-a570cd078e58",
+              "dataset_id": "120fcb42-f353-4225-bcdf-a5c319956548",
+              "run_id": "19c04ef1-0185-4bbd-9212-65a91f6cd5a7",
+              "algorithm": "apriori",
+              "antecedent": [
+                "22697",
+                "22960"
+              ],
+              "consequent": [
+                "22699"
+              ],
+              "support": 0.01008395252340056,
+              "confidence": 0.8038461538461539,
+              "lift": 15.62900129888873,
+              "leverage": 0.009438744788718397,
+              "conviction": 4.835831852764266,
+              "conviction_infinite": false,
+              "transaction_count": 209,
+              "antecedent_count": 260,
+              "consequent_count": 1066,
+              "total_transactions": 20726,
+              "weka_metrics": {
+                "Confidence": 0.8038461538461539,
+                "Lift": 15.62900129888873,
+                "Leverage": 0.009438744788718397,
+                "Conviction": 4.742835086364952
+              },
+              "antecedent_names": [
+                "GREEN REGENCY TEACUP AND SAUCER",
+                "JAM MAKING SET WITH JARS"
+              ],
+              "consequent_names": [
+                "ROSES REGENCY TEACUP AND SAUCER"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "f58ea3bd-a799-4ef4-8663-27478e92199d",
+          "algorithm": "fpgrowth",
+          "status": "completed",
+          "weka_version": "3.8.6",
+          "runtime_ms": 230.4538,
+          "parameters": {
+            "min_support": 0.01,
+            "min_confidence": 0.5,
+            "min_lift": 1.0,
+            "max_rules": 100,
+            "max_antecedent": 3,
+            "max_consequent": 2,
+            "delta": 0.05,
+            "ranking_metric": "lift",
+            "max_products": 50
+          },
+          "statistics": {
+            "transaction_count": 20726,
+            "item_count": 50,
+            "process_runtime_ms": 656.2426999989839,
+            "candidate_rule_count": 230,
+            "passing_rule_count": 230,
+            "excluded_products": 3891,
+            "native_options": [
+              "-P",
+              "2",
+              "-I",
+              "5",
+              "-N",
+              "2000",
+              "-T",
+              "0",
+              "-C",
+              "0.5",
+              "-D",
+              "0.05",
+              "-U",
+              "1.0",
+              "-M",
+              "0.01",
+              "-S"
+            ],
+            "candidate_limit": 2000,
+            "rule_count": 100,
+            "itemset_count": 452,
+            "metrics_validated": true
+          },
+          "started_at": "2026-12-11T23:57:45.067276+05:30",
+          "finished_at": "2026-12-11T23:57:47.868986+05:30",
+          "leading_rules": [
+            {
+              "id": "ea736086-61c2-4c0e-8826-a9aea5a79f88",
+              "dataset_id": "120fcb42-f353-4225-bcdf-a5c319956548",
+              "run_id": "f58ea3bd-a799-4ef4-8663-27478e92199d",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "22699",
+                "22960"
+              ],
+              "consequent": [
+                "22697"
+              ],
+              "support": 0.01008395252340056,
+              "confidence": 0.8326693227091634,
+              "lift": 17.002861460561697,
+              "leverage": 0.009490878672461386,
+              "conviction": 5.683522651557971,
+              "conviction_infinite": false,
+              "transaction_count": 209,
+              "antecedent_count": 251,
+              "consequent_count": 1015,
+              "total_transactions": 20726,
+              "weka_metrics": {
+                "Confidence": 0.8326693227091634,
+                "Lift": 17.002861460561697,
+                "Leverage": 0.009490878672461386,
+                "Conviction": 5.5513477061729
+              },
+              "antecedent_names": [
+                "ROSES REGENCY TEACUP AND SAUCER",
+                "JAM MAKING SET WITH JARS"
+              ],
+              "consequent_names": [
+                "GREEN REGENCY TEACUP AND SAUCER"
+              ]
+            },
+            {
+              "id": "6cb4ac37-fe79-46a5-9b5a-0ea6749f5526",
+              "dataset_id": "120fcb42-f353-4225-bcdf-a5c319956548",
+              "run_id": "f58ea3bd-a799-4ef4-8663-27478e92199d",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "22386",
+                "22411"
+              ],
+              "consequent": [
+                "21931",
+                "85099B"
+              ],
+              "support": 0.01293061854675287,
+              "confidence": 0.5726495726495726,
+              "lift": 16.393280445766635,
+              "leverage": 0.012141843012195841,
+              "conviction": 2.2582591913538548,
+              "conviction_infinite": false,
+              "transaction_count": 268,
+              "antecedent_count": 468,
+              "consequent_count": 724,
+              "total_transactions": 20726,
+              "weka_metrics": {
+                "Confidence": 0.5726495726495726,
+                "Lift": 16.393280445766635,
+                "Leverage": 0.012141843012195841,
+                "Conviction": 2.2470240709988607
+              },
+              "antecedent_names": [
+                "JUMBO BAG PINK POLKADOT",
+                "JUMBO SHOPPER VINTAGE RED PAISLEY"
+              ],
+              "consequent_names": [
+                "JUMBO STORAGE BAG SUKI",
+                "JUMBO BAG RED RETROSPOT"
+              ]
+            },
+            {
+              "id": "890b5402-baab-4c2d-8ccf-8c22014f2777",
+              "dataset_id": "120fcb42-f353-4225-bcdf-a5c319956548",
+              "run_id": "f58ea3bd-a799-4ef4-8663-27478e92199d",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "22423",
+                "22699"
+              ],
+              "consequent": [
+                "22697"
+              ],
+              "support": 0.019685419280131237,
+              "confidence": 0.7771428571428571,
+              "lift": 15.869027445460944,
+              "leverage": 0.01844492616561703,
+              "conviction": 4.267431963321185,
+              "conviction_infinite": false,
+              "transaction_count": 408,
+              "antecedent_count": 525,
+              "consequent_count": 1015,
+              "total_transactions": 20726,
+              "weka_metrics": {
+                "Confidence": 0.7771428571428571,
+                "Lift": 15.869027445460944,
+                "Leverage": 0.01844492616561703,
+                "Conviction": 4.23126728566592
+              },
+              "antecedent_names": [
+                "REGENCY CAKESTAND 3 TIER",
+                "ROSES REGENCY TEACUP AND SAUCER"
+              ],
+              "consequent_names": [
+                "GREEN REGENCY TEACUP AND SAUCER"
+              ]
+            },
+            {
+              "id": "26c99036-2553-4907-a527-dc6c0fe7ee86",
+              "dataset_id": "120fcb42-f353-4225-bcdf-a5c319956548",
+              "run_id": "f58ea3bd-a799-4ef4-8663-27478e92199d",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "21931",
+                "22386"
+              ],
+              "consequent": [
+                "22411",
+                "85099B"
+              ],
+              "support": 0.01293061854675287,
+              "confidence": 0.5203883495145631,
+              "lift": 15.861130782410052,
+              "leverage": 0.012115379159086205,
+              "conviction": 2.016612746766076,
+              "conviction_infinite": false,
+              "transaction_count": 268,
+              "antecedent_count": 515,
+              "consequent_count": 680,
+              "total_transactions": 20726,
+              "weka_metrics": {
+                "Confidence": 0.5203883495145631,
+                "Lift": 15.861130782410052,
+                "Leverage": 0.012115379159086205,
+                "Conviction": 2.008481243754922
+              },
+              "antecedent_names": [
+                "JUMBO STORAGE BAG SUKI",
+                "JUMBO BAG PINK POLKADOT"
+              ],
+              "consequent_names": [
+                "JUMBO SHOPPER VINTAGE RED PAISLEY",
+                "JUMBO BAG RED RETROSPOT"
+              ]
+            },
+            {
+              "id": "0a7725ff-9aa8-42f0-a978-a77e1506fc29",
+              "dataset_id": "120fcb42-f353-4225-bcdf-a5c319956548",
+              "run_id": "f58ea3bd-a799-4ef4-8663-27478e92199d",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "22697",
+                "22960"
+              ],
+              "consequent": [
+                "22699"
+              ],
+              "support": 0.01008395252340056,
+              "confidence": 0.8038461538461539,
+              "lift": 15.62900129888873,
+              "leverage": 0.009438744788718397,
+              "conviction": 4.835831852764266,
+              "conviction_infinite": false,
+              "transaction_count": 209,
+              "antecedent_count": 260,
+              "consequent_count": 1066,
+              "total_transactions": 20726,
+              "weka_metrics": {
+                "Confidence": 0.8038461538461539,
+                "Lift": 15.62900129888873,
+                "Leverage": 0.009438744788718397,
+                "Conviction": 4.742835086364952
+              },
+              "antecedent_names": [
+                "GREEN REGENCY TEACUP AND SAUCER",
+                "JAM MAKING SET WITH JARS"
+              ],
+              "consequent_names": [
+                "ROSES REGENCY TEACUP AND SAUCER"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "81c22ebc-bf21-41d5-857a-fc0f683e6497",
+      "name": "WEKA supermarket",
+      "source": "WEKA official supermarket.arff",
+      "synthetic": false,
+      "seed": null,
+      "checksum": "c45f18f90f27f9b2306671f4f0ec28341edcff78136b32b202cdc7b46ce1f9f8",
+      "quality": {
+        "original_records": 85762,
+        "cleaned_records": 85762,
+        "duplicate_records": 0,
+        "missing_values": 0,
+        "rejected_records": 0,
+        "cancelled_records": 0,
+        "return_records": 0,
+        "invalid_dates": 0,
+        "unique_transactions": 4627,
+        "unique_products": 122,
+        "missing_by_column": {
+          "transaction_id": 0,
+          "product_id": 0,
+          "product_name": 0
+        },
+        "empty_basket_ids": [],
+        "duration_seconds": 4.972,
+        "has_timestamps": false
+      },
+      "runs": [
+        {
+          "id": "bb50c604-e1b7-4bc6-9840-240f5ec2cd7a",
+          "algorithm": "apriori",
+          "status": "completed",
+          "weka_version": "3.8.6",
+          "runtime_ms": 247.1061,
+          "parameters": {
+            "min_support": 0.2,
+            "min_confidence": 0.7,
+            "min_lift": 1.0,
+            "max_rules": 50,
+            "max_antecedent": 3,
+            "max_consequent": 2,
+            "delta": 0.05,
+            "ranking_metric": "lift",
+            "max_products": 30
+          },
+          "statistics": {
+            "transaction_count": 4627,
+            "item_count": 30,
+            "process_runtime_ms": 616.3285000002361,
+            "candidate_rule_count": 693,
+            "passing_rule_count": 676,
+            "excluded_products": 92,
+            "native_options": [
+              "-I",
+              "-N",
+              "1000",
+              "-T",
+              "0",
+              "-C",
+              "0.7",
+              "-D",
+              "0.05",
+              "-U",
+              "1.0",
+              "-M",
+              "0.2",
+              "-S",
+              "-1.0",
+              "-c",
+              "-1"
+            ],
+            "candidate_limit": 1000,
+            "rule_count": 50,
+            "itemset_count": 569,
+            "metrics_validated": true
+          },
+          "started_at": "2026-12-11T23:41:33.359662+05:30",
+          "finished_at": "2026-12-11T23:41:34.551711+05:30",
+          "leading_rules": [
+            {
+              "id": "5cf2478a-ce1c-4320-92ba-94d58674c845",
+              "dataset_id": "81c22ebc-bf21-41d5-857a-fc0f683e6497",
+              "run_id": "bb50c604-e1b7-4bc6-9840-240f5ec2cd7a",
+              "algorithm": "apriori",
+              "antecedent": [
+                "biscuits",
+                "frozen foods",
+                "vegetables"
+              ],
+              "consequent": [
+                "bread and cake",
+                "fruit"
+              ],
+              "support": 0.200778041927815,
+              "confidence": 0.7201550387596899,
+              "lift": 1.4331859631574562,
+              "leverage": 0.0606859344908427,
+              "conviction": 1.7778222129892771,
+              "conviction_infinite": false,
+              "transaction_count": 929,
+              "antecedent_count": 1290,
+              "consequent_count": 2325,
+              "total_transactions": 4627,
+              "weka_metrics": {
+                "Confidence": 0.7201550387596899,
+                "Lift": 1.4331859631574562,
+                "Leverage": 0.0606859344908427,
+                "Conviction": 1.7729111019036714
+              },
+              "antecedent_names": [
+                "biscuits",
+                "frozen foods",
+                "vegetables"
+              ],
+              "consequent_names": [
+                "bread and cake",
+                "fruit"
+              ]
+            },
+            {
+              "id": "1d9f6023-c881-4fcd-ad31-242e2c1c5e44",
+              "dataset_id": "81c22ebc-bf21-41d5-857a-fc0f683e6497",
+              "run_id": "bb50c604-e1b7-4bc6-9840-240f5ec2cd7a",
+              "algorithm": "apriori",
+              "antecedent": [
+                "biscuits",
+                "frozen foods",
+                "fruit"
+              ],
+              "consequent": [
+                "bread and cake",
+                "vegetables"
+              ],
+              "support": 0.200778041927815,
+              "confidence": 0.7097020626432391,
+              "lift": 1.4289779999348422,
+              "leverage": 0.06027340019297378,
+              "conviction": 1.7339079544549723,
+              "conviction_infinite": false,
+              "transaction_count": 929,
+              "antecedent_count": 1309,
+              "consequent_count": 2298,
+              "total_transactions": 4627,
+              "weka_metrics": {
+                "Confidence": 0.7097020626432391,
+                "Lift": 1.4289779999348422,
+                "Leverage": 0.06027340019297378,
+                "Conviction": 1.7293570149419675
+              },
+              "antecedent_names": [
+                "biscuits",
+                "frozen foods",
+                "fruit"
+              ],
+              "consequent_names": [
+                "bread and cake",
+                "vegetables"
+              ]
+            },
+            {
+              "id": "f435fda0-5a9f-44d8-9f6b-1a6faa61bc65",
+              "dataset_id": "81c22ebc-bf21-41d5-857a-fc0f683e6497",
+              "run_id": "bb50c604-e1b7-4bc6-9840-240f5ec2cd7a",
+              "algorithm": "apriori",
+              "antecedent": [
+                "bread and cake",
+                "frozen foods",
+                "party snack foods"
+              ],
+              "consequent": [
+                "biscuits"
+              ],
+              "support": 0.21504214393775664,
+              "confidence": 0.7755261106780982,
+              "lift": 1.3774891800796778,
+              "leverage": 0.05893046839971863,
+              "conviction": 1.946775268352424,
+              "conviction_infinite": false,
+              "transaction_count": 995,
+              "antecedent_count": 1283,
+              "consequent_count": 2605,
+              "total_transactions": 4627,
+              "weka_metrics": {
+                "Confidence": 0.7755261106780982,
+                "Lift": 1.3774891800796778,
+                "Leverage": 0.05893046839971863,
+                "Conviction": 1.9400390217491286
+              },
+              "antecedent_names": [
+                "bread and cake",
+                "frozen foods",
+                "party snack foods"
+              ],
+              "consequent_names": [
+                "biscuits"
+              ]
+            },
+            {
+              "id": "c1e13172-ebc7-4922-a575-c3c85fa41aa9",
+              "dataset_id": "81c22ebc-bf21-41d5-857a-fc0f683e6497",
+              "run_id": "bb50c604-e1b7-4bc6-9840-240f5ec2cd7a",
+              "algorithm": "apriori",
+              "antecedent": [
+                "bread and cake",
+                "frozen foods",
+                "margarine"
+              ],
+              "consequent": [
+                "biscuits"
+              ],
+              "support": 0.20574886535552195,
+              "confidence": 0.7622097678142514,
+              "lift": 1.353836696996753,
+              "leverage": 0.053774210057774885,
+              "conviction": 1.8377551176340892,
+              "conviction_infinite": false,
+              "transaction_count": 952,
+              "antecedent_count": 1249,
+              "consequent_count": 2605,
+              "total_transactions": 4627,
+              "weka_metrics": {
+                "Confidence": 0.7622097678142514,
+                "Lift": 1.353836696996753,
+                "Leverage": 0.053774210057774885,
+                "Conviction": 1.8315881541520955
+              },
+              "antecedent_names": [
+                "bread and cake",
+                "frozen foods",
+                "margarine"
+              ],
+              "consequent_names": [
+                "biscuits"
+              ]
+            },
+            {
+              "id": "c831aada-cb4b-4c2c-a7fd-21a938c302ea",
+              "dataset_id": "81c22ebc-bf21-41d5-857a-fc0f683e6497",
+              "run_id": "bb50c604-e1b7-4bc6-9840-240f5ec2cd7a",
+              "algorithm": "apriori",
+              "antecedent": [
+                "baking needs",
+                "bread and cake",
+                "party snack foods"
+              ],
+              "consequent": [
+                "biscuits"
+              ],
+              "support": 0.20488437432461637,
+              "confidence": 0.7559808612440191,
+              "lift": 1.3427729155378412,
+              "leverage": 0.05230133369741477,
+              "conviction": 1.7908440229344382,
+              "conviction_infinite": false,
+              "transaction_count": 948,
+              "antecedent_count": 1254,
+              "consequent_count": 2605,
+              "total_transactions": 4627,
+              "weka_metrics": {
+                "Confidence": 0.7559808612440191,
+                "Lift": 1.3427729155378412,
+                "Leverage": 0.05230133369741477,
+                "Conviction": 1.7850106547815578
+              },
+              "antecedent_names": [
+                "baking needs",
+                "bread and cake",
+                "party snack foods"
+              ],
+              "consequent_names": [
+                "biscuits"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a95e77d8-81ea-4208-bd84-13c57270878e",
+          "algorithm": "fpgrowth",
+          "status": "completed",
+          "weka_version": "3.8.6",
+          "runtime_ms": 152.9387,
+          "parameters": {
+            "min_support": 0.2,
+            "min_confidence": 0.7,
+            "min_lift": 1.0,
+            "max_rules": 50,
+            "max_antecedent": 3,
+            "max_consequent": 2,
+            "delta": 0.05,
+            "ranking_metric": "lift",
+            "max_products": 30
+          },
+          "statistics": {
+            "transaction_count": 4627,
+            "item_count": 30,
+            "process_runtime_ms": 536.6765999988274,
+            "candidate_rule_count": 686,
+            "passing_rule_count": 676,
+            "excluded_products": 92,
+            "native_options": [
+              "-P",
+              "2",
+              "-I",
+              "5",
+              "-N",
+              "1000",
+              "-T",
+              "0",
+              "-C",
+              "0.7",
+              "-D",
+              "0.05",
+              "-U",
+              "1.0",
+              "-M",
+              "0.2",
+              "-S"
+            ],
+            "candidate_limit": 1000,
+            "rule_count": 50,
+            "itemset_count": 562,
+            "metrics_validated": true
+          },
+          "started_at": "2026-12-11T23:41:34.603329+05:30",
+          "finished_at": "2026-12-11T23:41:35.726782+05:30",
+          "leading_rules": [
+            {
+              "id": "0bf78945-e64a-40fd-9674-19dac4aac7e9",
+              "dataset_id": "81c22ebc-bf21-41d5-857a-fc0f683e6497",
+              "run_id": "a95e77d8-81ea-4208-bd84-13c57270878e",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "biscuits",
+                "frozen foods",
+                "vegetables"
+              ],
+              "consequent": [
+                "bread and cake",
+                "fruit"
+              ],
+              "support": 0.200778041927815,
+              "confidence": 0.7201550387596899,
+              "lift": 1.4331859631574562,
+              "leverage": 0.0606859344908427,
+              "conviction": 1.7778222129892771,
+              "conviction_infinite": false,
+              "transaction_count": 929,
+              "antecedent_count": 1290,
+              "consequent_count": 2325,
+              "total_transactions": 4627,
+              "weka_metrics": {
+                "Confidence": 0.7201550387596899,
+                "Lift": 1.4331859631574562,
+                "Leverage": 0.0606859344908427,
+                "Conviction": 1.7729111019036714
+              },
+              "antecedent_names": [
+                "biscuits",
+                "frozen foods",
+                "vegetables"
+              ],
+              "consequent_names": [
+                "bread and cake",
+                "fruit"
+              ]
+            },
+            {
+              "id": "293c9bd8-47ae-47d6-87e7-15f52393678d",
+              "dataset_id": "81c22ebc-bf21-41d5-857a-fc0f683e6497",
+              "run_id": "a95e77d8-81ea-4208-bd84-13c57270878e",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "biscuits",
+                "frozen foods",
+                "fruit"
+              ],
+              "consequent": [
+                "bread and cake",
+                "vegetables"
+              ],
+              "support": 0.200778041927815,
+              "confidence": 0.7097020626432391,
+              "lift": 1.4289779999348422,
+              "leverage": 0.06027340019297378,
+              "conviction": 1.7339079544549723,
+              "conviction_infinite": false,
+              "transaction_count": 929,
+              "antecedent_count": 1309,
+              "consequent_count": 2298,
+              "total_transactions": 4627,
+              "weka_metrics": {
+                "Confidence": 0.7097020626432391,
+                "Lift": 1.4289779999348422,
+                "Leverage": 0.06027340019297378,
+                "Conviction": 1.7293570149419675
+              },
+              "antecedent_names": [
+                "biscuits",
+                "frozen foods",
+                "fruit"
+              ],
+              "consequent_names": [
+                "bread and cake",
+                "vegetables"
+              ]
+            },
+            {
+              "id": "3e017b4e-2d9d-4623-9e98-dfc9829a95a1",
+              "dataset_id": "81c22ebc-bf21-41d5-857a-fc0f683e6497",
+              "run_id": "a95e77d8-81ea-4208-bd84-13c57270878e",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "bread and cake",
+                "frozen foods",
+                "party snack foods"
+              ],
+              "consequent": [
+                "biscuits"
+              ],
+              "support": 0.21504214393775664,
+              "confidence": 0.7755261106780982,
+              "lift": 1.3774891800796778,
+              "leverage": 0.05893046839971863,
+              "conviction": 1.946775268352424,
+              "conviction_infinite": false,
+              "transaction_count": 995,
+              "antecedent_count": 1283,
+              "consequent_count": 2605,
+              "total_transactions": 4627,
+              "weka_metrics": {
+                "Confidence": 0.7755261106780982,
+                "Lift": 1.3774891800796778,
+                "Leverage": 0.05893046839971863,
+                "Conviction": 1.9400390217491286
+              },
+              "antecedent_names": [
+                "bread and cake",
+                "frozen foods",
+                "party snack foods"
+              ],
+              "consequent_names": [
+                "biscuits"
+              ]
+            },
+            {
+              "id": "78d3468e-dc97-4264-85a7-0cd43dd05a9d",
+              "dataset_id": "81c22ebc-bf21-41d5-857a-fc0f683e6497",
+              "run_id": "a95e77d8-81ea-4208-bd84-13c57270878e",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "bread and cake",
+                "frozen foods",
+                "margarine"
+              ],
+              "consequent": [
+                "biscuits"
+              ],
+              "support": 0.20574886535552195,
+              "confidence": 0.7622097678142514,
+              "lift": 1.353836696996753,
+              "leverage": 0.053774210057774885,
+              "conviction": 1.8377551176340892,
+              "conviction_infinite": false,
+              "transaction_count": 952,
+              "antecedent_count": 1249,
+              "consequent_count": 2605,
+              "total_transactions": 4627,
+              "weka_metrics": {
+                "Confidence": 0.7622097678142514,
+                "Lift": 1.353836696996753,
+                "Leverage": 0.053774210057774885,
+                "Conviction": 1.8315881541520955
+              },
+              "antecedent_names": [
+                "bread and cake",
+                "frozen foods",
+                "margarine"
+              ],
+              "consequent_names": [
+                "biscuits"
+              ]
+            },
+            {
+              "id": "a96068b5-a297-4e2a-92ce-04c5703b6729",
+              "dataset_id": "81c22ebc-bf21-41d5-857a-fc0f683e6497",
+              "run_id": "a95e77d8-81ea-4208-bd84-13c57270878e",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "baking needs",
+                "bread and cake",
+                "party snack foods"
+              ],
+              "consequent": [
+                "biscuits"
+              ],
+              "support": 0.20488437432461637,
+              "confidence": 0.7559808612440191,
+              "lift": 1.3427729155378412,
+              "leverage": 0.05230133369741477,
+              "conviction": 1.7908440229344382,
+              "conviction_infinite": false,
+              "transaction_count": 948,
+              "antecedent_count": 1254,
+              "consequent_count": 2605,
+              "total_transactions": 4627,
+              "weka_metrics": {
+                "Confidence": 0.7559808612440191,
+                "Lift": 1.3427729155378412,
+                "Leverage": 0.05230133369741477,
+                "Conviction": 1.7850106547815578
+              },
+              "antecedent_names": [
+                "baking needs",
+                "bread and cake",
+                "party snack foods"
+              ],
+              "consequent_names": [
+                "biscuits"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4c802f9b-a3c7-4a4c-8249-6d95a25dfc1d",
+      "name": "Retail universe \u00b7 Synthetic",
+      "source": "Deterministic synthetic generator",
+      "synthetic": true,
+      "seed": 42,
+      "checksum": "58a7f7984eed59e6ffe6d672c1d012124e2fec974bc0354036a07166e840472e",
+      "quality": {
+        "original_records": 58577,
+        "cleaned_records": 58577,
+        "duplicate_records": 0,
+        "missing_values": 0,
+        "rejected_records": 0,
+        "cancelled_records": 0,
+        "return_records": 0,
+        "invalid_dates": 0,
+        "unique_transactions": 10000,
+        "unique_products": 100,
+        "missing_by_column": {
+          "transaction_id": 0,
+          "transaction_date": 0,
+          "customer_id": 0,
+          "store_id": 0,
+          "product_id": 0,
+          "product_name": 0,
+          "category": 0,
+          "quantity": 0,
+          "unit_price": 0,
+          "discount": 0,
+          "customer_name": 0,
+          "age_group": 0,
+          "location": 0,
+          "store_name": 0,
+          "city": 0,
+          "region": 0
+        },
+        "empty_basket_ids": [],
+        "duration_seconds": 4.581,
+        "has_timestamps": true
+      },
+      "runs": [
+        {
+          "id": "d40922ab-2589-4857-a2d3-ed5cd7076d1f",
+          "algorithm": "apriori",
+          "status": "completed",
+          "weka_version": "3.8.6",
+          "runtime_ms": 314.9067,
+          "parameters": {
+            "min_support": 0.05,
+            "min_confidence": 0.7,
+            "min_lift": 1.0,
+            "max_rules": 100,
+            "max_antecedent": 3,
+            "max_consequent": 2,
+            "delta": 0.05,
+            "ranking_metric": "lift",
+            "max_products": 100
+          },
+          "statistics": {
+            "transaction_count": 10000,
+            "item_count": 100,
+            "process_runtime_ms": 634.6537999997963,
+            "candidate_rule_count": 12,
+            "passing_rule_count": 12,
+            "excluded_products": 0,
+            "native_options": [
+              "-I",
+              "-N",
+              "2000",
+              "-T",
+              "0",
+              "-C",
+              "0.7",
+              "-D",
+              "0.05",
+              "-U",
+              "1.0",
+              "-M",
+              "0.05",
+              "-S",
+              "-1.0",
+              "-c",
+              "-1"
+            ],
+            "candidate_limit": 2000,
+            "rule_count": 12,
+            "itemset_count": 18,
+            "metrics_validated": true
+          },
+          "started_at": "2026-12-11T23:24:25.183806+05:30",
+          "finished_at": "2026-12-11T23:24:26.078052+05:30",
+          "leading_rules": [
+            {
+              "id": "b016d09c-b2ab-41be-a334-3d6b783075e0",
+              "dataset_id": "4c802f9b-a3c7-4a4c-8249-6d95a25dfc1d",
+              "run_id": "d40922ab-2589-4857-a2d3-ed5cd7076d1f",
+              "algorithm": "apriori",
+              "antecedent": [
+                "P004"
+              ],
+              "consequent": [
+                "P003"
+              ],
+              "support": 0.1496,
+              "confidence": 0.8385650224215246,
+              "lift": 4.145155820175604,
+              "leverage": 0.11350968,
+              "conviction": 4.941308333333333,
+              "conviction_infinite": false,
+              "transaction_count": 1496,
+              "antecedent_count": 1784,
+              "consequent_count": 2023,
+              "total_transactions": 10000,
+              "weka_metrics": {
+                "Confidence": 0.8385650224215246,
+                "Lift": 4.145155820175604,
+                "Leverage": 0.11350968,
+                "Conviction": 4.924210380622838
+              },
+              "antecedent_names": [
+                "Pasta Sauce"
+              ],
+              "consequent_names": [
+                "Pasta"
+              ]
+            },
+            {
+              "id": "697062e3-a620-4bfa-ad8d-e3058dab4e9c",
+              "dataset_id": "4c802f9b-a3c7-4a4c-8249-6d95a25dfc1d",
+              "run_id": "d40922ab-2589-4857-a2d3-ed5cd7076d1f",
+              "algorithm": "apriori",
+              "antecedent": [
+                "P003"
+              ],
+              "consequent": [
+                "P004"
+              ],
+              "support": 0.1496,
+              "confidence": 0.7394957983193278,
+              "lift": 4.145155820175604,
+              "leverage": 0.11350968,
+              "conviction": 3.1538838709677424,
+              "conviction_infinite": false,
+              "transaction_count": 1496,
+              "antecedent_count": 2023,
+              "consequent_count": 1784,
+              "total_transactions": 10000,
+              "weka_metrics": {
+                "Confidence": 0.7394957983193278,
+                "Lift": 4.145155820175604,
+                "Leverage": 0.11350968,
+                "Conviction": 3.147910606060606
+              },
+              "antecedent_names": [
+                "Pasta"
+              ],
+              "consequent_names": [
+                "Pasta Sauce"
+              ]
+            },
+            {
+              "id": "0a13c120-465a-4473-b184-e5abb7db034b",
+              "dataset_id": "4c802f9b-a3c7-4a4c-8249-6d95a25dfc1d",
+              "run_id": "d40922ab-2589-4857-a2d3-ed5cd7076d1f",
+              "algorithm": "apriori",
+              "antecedent": [
+                "P005"
+              ],
+              "consequent": [
+                "P021"
+              ],
+              "support": 0.1489,
+              "confidence": 0.8323085522638345,
+              "lift": 4.058062175835371,
+              "leverage": 0.11220761000000001,
+              "conviction": 4.740253666666665,
+              "conviction_infinite": false,
+              "transaction_count": 1489,
+              "antecedent_count": 1789,
+              "consequent_count": 2051,
+              "total_transactions": 10000,
+              "weka_metrics": {
+                "Confidence": 0.8323085522638345,
+                "Lift": 4.058062175835371,
+                "Leverage": 0.11220761000000001,
+                "Conviction": 4.724505315614618
+              },
+              "antecedent_names": [
+                "Sugar"
+              ],
+              "consequent_names": [
+                "Tea"
+              ]
+            },
+            {
+              "id": "0f7a4a40-e50a-4963-8c29-6d1eb9a99951",
+              "dataset_id": "4c802f9b-a3c7-4a4c-8249-6d95a25dfc1d",
+              "run_id": "d40922ab-2589-4857-a2d3-ed5cd7076d1f",
+              "algorithm": "apriori",
+              "antecedent": [
+                "P021"
+              ],
+              "consequent": [
+                "P005"
+              ],
+              "support": 0.1489,
+              "confidence": 0.7259873232569478,
+              "lift": 4.058062175835371,
+              "leverage": 0.11220761000000001,
+              "conviction": 2.996576690391459,
+              "conviction_infinite": false,
+              "transaction_count": 1489,
+              "antecedent_count": 2051,
+              "consequent_count": 1789,
+              "total_transactions": 10000,
+              "weka_metrics": {
+                "Confidence": 0.7259873232569478,
+                "Lift": 4.058062175835371,
+                "Leverage": 0.11220761000000001,
+                "Conviction": 2.9912541740674956
+              },
+              "antecedent_names": [
+                "Tea"
+              ],
+              "consequent_names": [
+                "Sugar"
+              ]
+            },
+            {
+              "id": "59550f67-c229-4e8b-aac5-3ee89c5e530f",
+              "dataset_id": "4c802f9b-a3c7-4a4c-8249-6d95a25dfc1d",
+              "run_id": "d40922ab-2589-4857-a2d3-ed5cd7076d1f",
+              "algorithm": "apriori",
+              "antecedent": [
+                "P012"
+              ],
+              "consequent": [
+                "P071"
+              ],
+              "support": 0.1439,
+              "confidence": 0.8075196408529742,
+              "lift": 4.017510651009822,
+              "leverage": 0.1080818,
+              "conviction": 4.151072886297377,
+              "conviction_infinite": false,
+              "transaction_count": 1439,
+              "antecedent_count": 1782,
+              "consequent_count": 2010,
+              "total_transactions": 10000,
+              "weka_metrics": {
+                "Confidence": 0.8075196408529742,
+                "Lift": 4.017510651009822,
+                "Leverage": 0.1080818,
+                "Conviction": 4.139005813953489
+              },
+              "antecedent_names": [
+                "Butter"
+              ],
+              "consequent_names": [
+                "Bread"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c1ad94ce-e75f-46a5-8c45-d467b2a7ae46",
+          "algorithm": "fpgrowth",
+          "status": "completed",
+          "weka_version": "3.8.6",
+          "runtime_ms": 81.9298,
+          "parameters": {
+            "min_support": 0.05,
+            "min_confidence": 0.7,
+            "min_lift": 1.0,
+            "max_rules": 100,
+            "max_antecedent": 3,
+            "max_consequent": 2,
+            "delta": 0.05,
+            "ranking_metric": "lift",
+            "max_products": 100
+          },
+          "statistics": {
+            "transaction_count": 10000,
+            "item_count": 100,
+            "process_runtime_ms": 733.9529999990191,
+            "candidate_rule_count": 12,
+            "passing_rule_count": 12,
+            "excluded_products": 0,
+            "native_options": [
+              "-P",
+              "2",
+              "-I",
+              "5",
+              "-N",
+              "2000",
+              "-T",
+              "0",
+              "-C",
+              "0.7",
+              "-D",
+              "0.05",
+              "-U",
+              "1.0",
+              "-M",
+              "0.05",
+              "-S"
+            ],
+            "candidate_limit": 2000,
+            "rule_count": 12,
+            "itemset_count": 18,
+            "metrics_validated": true
+          },
+          "started_at": "2026-12-11T23:24:26.092163+05:30",
+          "finished_at": "2026-12-11T23:24:27.104595+05:30",
+          "leading_rules": [
+            {
+              "id": "03ac926e-3f1d-458e-a5e5-a3d62f74baa1",
+              "dataset_id": "4c802f9b-a3c7-4a4c-8249-6d95a25dfc1d",
+              "run_id": "c1ad94ce-e75f-46a5-8c45-d467b2a7ae46",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "P004"
+              ],
+              "consequent": [
+                "P003"
+              ],
+              "support": 0.1496,
+              "confidence": 0.8385650224215246,
+              "lift": 4.145155820175604,
+              "leverage": 0.11350968,
+              "conviction": 4.941308333333333,
+              "conviction_infinite": false,
+              "transaction_count": 1496,
+              "antecedent_count": 1784,
+              "consequent_count": 2023,
+              "total_transactions": 10000,
+              "weka_metrics": {
+                "Confidence": 0.8385650224215246,
+                "Lift": 4.145155820175604,
+                "Leverage": 0.11350968,
+                "Conviction": 4.924210380622838
+              },
+              "antecedent_names": [
+                "Pasta Sauce"
+              ],
+              "consequent_names": [
+                "Pasta"
+              ]
+            },
+            {
+              "id": "9c424be5-13de-4870-a19e-78343b7567f0",
+              "dataset_id": "4c802f9b-a3c7-4a4c-8249-6d95a25dfc1d",
+              "run_id": "c1ad94ce-e75f-46a5-8c45-d467b2a7ae46",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "P003"
+              ],
+              "consequent": [
+                "P004"
+              ],
+              "support": 0.1496,
+              "confidence": 0.7394957983193278,
+              "lift": 4.145155820175604,
+              "leverage": 0.11350968,
+              "conviction": 3.1538838709677424,
+              "conviction_infinite": false,
+              "transaction_count": 1496,
+              "antecedent_count": 2023,
+              "consequent_count": 1784,
+              "total_transactions": 10000,
+              "weka_metrics": {
+                "Confidence": 0.7394957983193278,
+                "Lift": 4.145155820175604,
+                "Leverage": 0.11350968,
+                "Conviction": 3.147910606060606
+              },
+              "antecedent_names": [
+                "Pasta"
+              ],
+              "consequent_names": [
+                "Pasta Sauce"
+              ]
+            },
+            {
+              "id": "2e19fdc2-eec2-4c29-b67d-1f95fafa4c33",
+              "dataset_id": "4c802f9b-a3c7-4a4c-8249-6d95a25dfc1d",
+              "run_id": "c1ad94ce-e75f-46a5-8c45-d467b2a7ae46",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "P005"
+              ],
+              "consequent": [
+                "P021"
+              ],
+              "support": 0.1489,
+              "confidence": 0.8323085522638345,
+              "lift": 4.058062175835371,
+              "leverage": 0.11220761000000001,
+              "conviction": 4.740253666666665,
+              "conviction_infinite": false,
+              "transaction_count": 1489,
+              "antecedent_count": 1789,
+              "consequent_count": 2051,
+              "total_transactions": 10000,
+              "weka_metrics": {
+                "Confidence": 0.8323085522638345,
+                "Lift": 4.058062175835371,
+                "Leverage": 0.11220761000000001,
+                "Conviction": 4.724505315614618
+              },
+              "antecedent_names": [
+                "Sugar"
+              ],
+              "consequent_names": [
+                "Tea"
+              ]
+            },
+            {
+              "id": "b008bdab-b0d0-436c-b703-2c6cc3f04ab6",
+              "dataset_id": "4c802f9b-a3c7-4a4c-8249-6d95a25dfc1d",
+              "run_id": "c1ad94ce-e75f-46a5-8c45-d467b2a7ae46",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "P021"
+              ],
+              "consequent": [
+                "P005"
+              ],
+              "support": 0.1489,
+              "confidence": 0.7259873232569478,
+              "lift": 4.058062175835371,
+              "leverage": 0.11220761000000001,
+              "conviction": 2.996576690391459,
+              "conviction_infinite": false,
+              "transaction_count": 1489,
+              "antecedent_count": 2051,
+              "consequent_count": 1789,
+              "total_transactions": 10000,
+              "weka_metrics": {
+                "Confidence": 0.7259873232569478,
+                "Lift": 4.058062175835371,
+                "Leverage": 0.11220761000000001,
+                "Conviction": 2.9912541740674956
+              },
+              "antecedent_names": [
+                "Tea"
+              ],
+              "consequent_names": [
+                "Sugar"
+              ]
+            },
+            {
+              "id": "9221c90b-322d-4c68-a6d1-65fd1f25c711",
+              "dataset_id": "4c802f9b-a3c7-4a4c-8249-6d95a25dfc1d",
+              "run_id": "c1ad94ce-e75f-46a5-8c45-d467b2a7ae46",
+              "algorithm": "fpgrowth",
+              "antecedent": [
+                "P012"
+              ],
+              "consequent": [
+                "P071"
+              ],
+              "support": 0.1439,
+              "confidence": 0.8075196408529742,
+              "lift": 4.017510651009822,
+              "leverage": 0.1080818,
+              "conviction": 4.151072886297377,
+              "conviction_infinite": false,
+              "transaction_count": 1439,
+              "antecedent_count": 1782,
+              "consequent_count": 2010,
+              "total_transactions": 10000,
+              "weka_metrics": {
+                "Confidence": 0.8075196408529742,
+                "Lift": 4.017510651009822,
+                "Leverage": 0.1080818,
+                "Conviction": 4.139005813953489
+              },
+              "antecedent_names": [
+                "Butter"
+              ],
+              "consequent_names": [
+                "Bread"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

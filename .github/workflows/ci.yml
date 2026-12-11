@@ -1,0 +1,111 @@
+name: BasketIQ verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.6-bookworm
+        env:
+          POSTGRES_USER: basketiq
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: basketiq
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U basketiq"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      DATABASE_URL: postgresql+psycopg://basketiq:ci-only-password@127.0.0.1:5432/basketiq
+      TEST_DATABASE_URL: postgresql+psycopg://basketiq:ci-only-password@127.0.0.1:5432/basketiq_test
+      DATA_DIR: ${{ github.workspace }}/datasets
+      WEKA_JAR: ${{ github.workspace }}/weka-engine/target/basketiq-weka.jar
+      REQUIRE_WEKA: '1'
+      PGPASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13', cache: pip, cache-dependency-path: backend/requirements.txt}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - run: mvn -B -q -f weka-engine/pom.xml package
+      - run: pip install -r backend/requirements.txt
+      - run: ruff check backend && ruff format --check backend
+      - run: createdb -h 127.0.0.1 -U basketiq basketiq_test
+      - run: alembic upgrade head
+        working-directory: backend
+      - run: pytest -q --cov=app --cov-report=term-missing
+        working-directory: backend
+      - run: npm ci && npm run build && npm test && npm audit --audit-level=high
+        working-directory: frontend
+      - run: python scripts/fetch_samples.py
+      - name: Start local application
+        run: |
+          cd backend
+          python ../scripts/seed_database.py
+          python -m app.worker > ../worker.log 2>&1 &
+          uvicorn app.main:app --host 127.0.0.1 --port 8000 > ../backend.log 2>&1 &
+          cd ../frontend
+          npm run dev -- --host 127.0.0.1 > ../frontend.log 2>&1 &
+      - run: npx playwright install --with-deps chrome
+        working-directory: frontend
+      - name: Wait for backend and seeded mining
+        run: |
+          python - <<'PY'
+          import time, urllib.request, json
+          for _ in range(120):
+              try:
+                  runs=json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/v1/mining/runs'))['items']
+                  if len(runs)>=2 and all(r['status']=='completed' for r in runs): break
+              except Exception: pass
+              time.sleep(1)
+          else: raise SystemExit('Seeded mining did not complete')
+          PY
+      - run: npm run test:e2e
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-evidence
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+            *.log
+  compose-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker compose build
+      - run: docker compose up --detach --wait --wait-timeout 180
+      - name: Check the containerized full pipeline
+        run: |
+          python - <<'PY'
+          import json, time, urllib.request
+          base='http://127.0.0.1:8000/api/v1'
+          def get(path):
+              return json.load(urllib.request.urlopen(base+path,timeout=30))
+          for _ in range(180):
+              datasets=get('/datasets')['items']
+              if datasets and datasets[0]['status']=='ready':
+                  dataset=datasets[0]
+                  runs=get('/mining/runs?dataset_id='+dataset['id'])['items']
+                  if len(runs)>=2 and all(r['status']=='completed' for r in runs): break
+              time.sleep(1)
+          else: raise SystemExit('Containerized seeding/mining did not complete')
+          assert get('/analytics/overview?dataset_id='+dataset['id'])['kpis']['transactions']==10000
+          assert all(r['weka_version']=='3.8.6' and r['statistics']['metrics_validated'] for r in runs)
+          html=urllib.request.urlopen('http://127.0.0.1:5173').read()
+          assert b'BasketIQ' in html
+          report=urllib.request.urlopen(base+'/reports/export/pdf?dataset_id='+dataset['id']).read()
+          assert report.startswith(b'%PDF')
+          PY
+      - run: docker compose logs
+        if: failure()
+      - run: docker compose down --volumes
+        if: always()
