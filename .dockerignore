@@ -1,0 +1,10 @@
+.git
+.venv
+.tools
+**/node_modules
+**/__pycache__
+datasets
+artifacts
+frontend/dist
+weka-engine/target
+.env
